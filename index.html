@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星光廣場：小燈與三個提問者</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+    <header class="page-head">
+        <h1>星光廣場：小燈與三個提問者</h1>
+        <p class="fact">3 個場景 · 每人 2 題 · 答對攻擊、答錯扣血</p>
+        <p class="intro">你走進一座夜晚的廣場，三位提問者各守一個角落，每人身上有 2 點血。走近就會被出題：答對攻擊他一次，答錯他反擊扣你一顆心。卡住時小燈會給線索。</p>
+    </header>
+
+    <section class="game">
+        <div class="left">
+            <div class="hud">
+                <span class="pill title-pill">星光廣場</span>
+                <span class="pill">分數 <b id="score">0</b></span>
+                <span class="pill">已答 <b id="answered">0</b>／6</span>
+                <span class="pill">生命 <b id="hp">♥♥♥♥♥</b></span>
+                <span class="pill">場景 <b id="scene">1</b>／3</span>
+            </div>
+            <div class="stage" id="stage">
+                <div class="tip" id="tip">方向鍵或 WASD 走動，也可以點畫面</div>
+                <div class="dpad" id="dpad">
+                    <button type="button" class="dpad-btn up" data-dir="up" aria-label="往上走">↑</button>
+                    <button type="button" class="dpad-btn left" data-dir="left" aria-label="往左走">←</button>
+                    <button type="button" class="dpad-btn right" data-dir="right" aria-label="往右走">→</button>
+                    <button type="button" class="dpad-btn down" data-dir="down" aria-label="往下走">↓</button>
+                </div>
+            </div>
+        </div>
+        <aside class="panel" id="panel"></aside>
+    </section>
+
+    <section class="howto">
+        <h2>怎麼玩</h2>
+        <ol>
+            <li>電腦：方向鍵或 WASD 走動，也可以直接用滑鼠點畫面。手機：橫著拿，點畫面走動，或用右下角方向鍵。</li>
+            <li>走近提問者就會出題，每位提問者有兩題，每題 30 秒。</li>
+            <li>答對＝攻擊：那位提問者扣 1 點血（每人 2 點），血打完他就被打倒。答對第一輪 +10 分，答錯後再答對 +6 分。</li>
+            <li>答錯或時間到＝被反擊：你扣 1 顆心（共 5 顆），分數 −2。不確定時按「請小燈提示」，提示 −3 分、不扣血。</li>
+            <li>三位提問者的血都打完＝成功結局（+20 分）；5 顆心扣完＝失敗結局。</li>
+        </ol>
+    </section>
+
+    <section class="bank">
+        <h2>題庫</h2>
+        <p>共 <span id="bankcount">30</span> 題，存在 <code>data/questions.csv</code>，涵蓋自然、地理、生活與文化，每題有難度和小燈的提示台詞。每次重新開始都重新抽題。</p>
+    </section>
+
+    <footer class="closing">這是給同學看的版本。重新整理頁面會重新開始，分數不會保存。</footer>
+</main>
+
+<script src="p5.min.js"></script>
+<script src="sketch.js"></script>
+</body>
+</html>
